@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Brown Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">We're Brown Studio</div>
+        <ul class="nav-links">
+            <li><a href="#beranda">Home</a></li>
+            <li><a href="#layanan">Services</a></li>
+            <li><a href="#galeri">Gallery</a></li>
+            <li><a href="#harga">Pricing</a></li>
+            <li><a href="#kontak">Contact Us</a></li>
+        </ul>
+        <button class="btn-pesan" onclick="scrollKePesan()">Order Now</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="beranda" class="hero">
+        <div class="hero-content">
+            <h1>Create clothes with your own style!</h1>
+            <p>We help you create custom clothes with designs that match your style, with the best quality and affordable prices.</p>
+            <button class="btn-hero" onclick="scrollKePesan()">Start Designing</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1558171813-4c088753af8f?w=500" alt="Custom Clothes" class="hero-img">
+    </header>
+
+    <!-- Services Section -->
+    <section id="layanan" class="layanan">
+        <h2>What We Offer</h2>
+        <div class="grid-layanan">
+            <div class="card-layanan">
+                <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=300" alt="T-Shirt">
+                <h3>Custom T-Shirts</h3>
+                <p>Design T-shirts with images, text, and logos of your choice</p>
+            </div>
+            <div class="card-layanan">
+                <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=300" alt="Shirt">
+                <h3>Custom Shirts</h3>
+                <p>Formal & casual shirts can also be handled according to your request</p>
+            </div>
+            <div class="card-layanan">
+                <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300" alt="Hoodie">
+                <h3>Hoodies & Sweaters</h3>
+                <p>For hoodies and sweaters with thick materials, we can also do it for you</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galeri" class="galeri">
+        <h2>Our Work Gallery</h2>
+        <div class="grid-galeri">
+            <img src="https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=300" alt="Product 1">
+            <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=300" alt="Product 2">
+            <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=300" alt="Product 3">
+            <img src="https://images.unsplash.com/photo-1562157873-818bc0726f68?w=300" alt="Product 4">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=300" alt="Product 5">
+            <img src="https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=300" alt="Product 6">
+        </div>
+    </section>
+
+    <!-- Pricing Table -->
+    <section id="harga" class="harga">
+        <h2>Price List</h2>
+        <table class="tabel-harga">
+            <thead>
+                <tr>
+                    <th>Product Type</th>
+                    <th>Minimum Order</th>
+                    <th>Starting Price</th>
+                    <th>Estimated Completion</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Custom T-Shirt</td>
+                    <td>1 pc</td>
+                    <td>Rp 85.000</td>
+                    <td>3-5 days</td>
+                </tr>
+                <tr>
+                    <td>Custom Shirt</td>
+                    <td>1 pc</td>
+                    <td>Rp 150.000</td>
+                    <td>5-7 days</td>
+                </tr>
+                <tr>
+                    <td>Custom Hoodie</td>
+                    <td>1 pc</td>
+                    <td>Rp 200.000</td>
+                    <td>5-7 days</td>
+                </tr>
+                <tr>
+                    <td>Uniforms (Bulk)</td>
+                    <td>20 pcs</td>
+                    <td>Rp 70.000/pc</td>
+                    <td>7-14 days</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="keunggulan">
+        <h2>Why Choose Us?</h2>
+        <ul class="list-keunggulan">
+            <li>✅ We use premium and high-quality materials</li>
+            <li>✅ We create the best designs for you</li>
+            <li>✅ We offer prices that balance with the quality we provide</li>
+            <li>✅ We are fast and precise, so you don't need to worry about time</li>
+            <li>✅ We are ready for consultation before ordering or for any special requests</li>
+            <li>✅ We can handle any order quantity</li>
+        </ul>
+    </section>
+
+    <!-- Order Form -->
+    <section id="kontak" class="form-section">
+        <h2>Order Form</h2>
+        <form id="formPesan" onsubmit="kirimPesanan(event)">
+            <label for="nama">Full Name:</label>
+            <input type="text" id="nama" placeholder="Enter your name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" placeholder="example@email.com" required>
+
+            <label for="telepon">Phone Number:</label>
+            <input type="tel" id="telepon" placeholder="0812xxxxxxxxx" required>
+
+            <label for="produk">Product Type:</label>
+            <select id="produk">
+                <option value="Kaos Custom">Custom T-Shirt</option>
+                <option value="Kemeja Custom">Custom Shirt</option>
+                <option value="Hoodie Custom">Custom Hoodie</option>
+                <option value="Seragam Bulk">Uniforms (Bulk)</option>
+            </select>
+
+            <label for="jumlah">Quantity:</label>
+            <input type="number" id="jumlah" min="1" value="1" required>
+
+            <label for="catatan">Design Notes:</label>
+            <textarea id="catatan" rows="4" placeholder="Describe the design you want..."></textarea>
+
+            <button type="submit" class="btn-submit">Submit Order</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 Brown Studio. Neil_250401122</p>
+        <p>📍 Jl. hangtuah, Pekanbaru | 📧 hello@brown_studio.id | 📞 0878-9230-3721</p>
+    </footer>
+
+    <!-- Notification Popup -->
+    <div id="popup" class="popup">
+        <div class="popup-content">
+            <span class="close-btn" onclick="tutupPopup()">&times;</span>
+            <h3>🎉 Order Sent Successfully!</h3>
+            <p>Thank you <span id="popupNama"></span>, we will contact you soon.</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
